@@ -236,6 +236,7 @@ def _xml(template, **ctx):
 
 @seo_bp.get("/robots.txt")
 def robots():
+    site()   # 요청 호스트로 기준 주소를 잡는다 — 빼면 모든 서브도메인이 BASE_URL(heat) 사이트맵을 가리킨다
     lines = ["User-agent: *", "Allow: /", "Disallow: /go/", "Disallow: /admin/", "", f"Sitemap: {abs_url('/sitemap.xml')}", ""]
     return Response("\n".join(lines), mimetype="text/plain")
 
